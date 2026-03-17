@@ -1,0 +1,26 @@
+# registry/metrics/moonkev.github.io.payment.yaml
+groups:
+  - id: metric.moonkev.github.io.payment.duration
+    type: metric
+    metric_name: moonkev.github.io.payment.duration
+    brief: Duration of payment processing requests
+    instrument: histogram
+    unit: "s"
+    stability: stable
+    attributes:
+      - ref: moonkev.github.io.payment.provider
+      - ref: moonkev.github.io.payment.method
+      - ref: moonkev.github.io.payment.status
+      - ref: http.response.status_code # inherits from OTel base registry
+
+  - id: metric.moonkev.github.io.payment.requests
+    type: metric
+    metric_name: moonkev.github.io.payment.requests
+    brief: Total number of payment requests
+    instrument: counter
+    unit: "{request}"
+    stability: stable
+    attributes:
+      - ref: moonkev.github.io.payment.provider
+      - ref: moonkev.github.io.payment.method
+      - ref: moonkev.github.io.payment.status

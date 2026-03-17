@@ -1,0 +1,44 @@
+# registry/attributes/acme.payment.yaml
+groups:
+  - id: moonkev.github.io.payment
+    type: attribute_group
+    brief: Attributes for payment processing events
+    attributes:
+      - id: moonkev.github.io.payment.provider
+        type: string
+        stability: stable
+        brief: The payment provider used for the transaction
+        examples: [ "stripe", "braintree", "paypal" ]
+        requirement_level: required
+
+      - id: moonkev.github.io.payment.method
+        type:
+          allow_custom_values: true
+          members:
+            - id: card
+              value: "card"
+              brief: Credit or debit card
+            - id: ach
+              value: "ach"
+              brief: ACH bank transfer
+            - id: wallet
+              value: "wallet"
+              brief: Digital wallet (Apple Pay, Google Pay)
+        stability: stable
+        brief: The payment method type
+        requirement_level: recommended
+
+      - id: moonkev.github.io.payment.status
+        type:
+          members:
+            - id: success
+              value: "success"
+            - id: declined
+              value: "declined"
+            - id: pending
+              value: "pending"
+            - id: error
+              value: "error"
+        stability: stable
+        brief: Final status of the payment attempt
+        requirement_level: required

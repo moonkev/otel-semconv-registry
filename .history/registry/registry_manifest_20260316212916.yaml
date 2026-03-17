@@ -1,0 +1,8 @@
+name: moonkev-semconv-registry
+description: Sample observability registry for semantic conventions
+version: 0.1.0
+schema_base_url: https://moonkev.github.io/otel-semconv-registry/
+
+dependencies:
+  - name: otel
+    registry_path: https://github.com/open-telemetry/semantic-conventions/archive/refs/tags/v1.34.0.zip[model]
